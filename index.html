@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Clase 2.1</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA desde una perspectiva histórica</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #29abe2;
+    --celeste: #c5e8fd;
+    --marino: #132c4f;
+    --blanco: #fcfdfe;
+    --azul-suave: #e8f6fe;
+    --texto: #3a5070;
+    --azul-medio: #1a7eb8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--blanco); color: var(--marino); }
+
+  /* SLIDES */
+  .slides-wrapper { width: 100%; height: 100vh; overflow: hidden; }
+  .slides-track { display: flex; height: 100%; transition: transform 0.6s cubic-bezier(0.77,0,0.175,1); }
+  .slide { min-width: 100%; height: 100%; overflow-y: auto; }
+  .slide-inner {
+    min-height: calc(100% - 60px);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 3.5rem 3rem 5.5rem;
+    max-width: 860px; margin: 0 auto; width: 100%;
+  }
+
+  /* NAV */
+  .nav-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--blanco); border-top: 1.5px solid var(--celeste);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.9rem 2rem; z-index: 100; gap: 1rem;
+  }
+  .nav-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--blanco); border: 1.5px solid var(--celeste);
+    color: var(--marino); font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; font-weight: 600; padding: 9px 22px;
+    border-radius: 100px; cursor: pointer; transition: all 0.2s;
+    min-width: 110px; justify-content: center;
+  }
+  .nav-btn:hover:not(:disabled) { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .nav-center { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; }
+  .slide-title-nav { font-size: 0.78rem; font-weight: 600; color: var(--azul); text-align: center; }
+  .dots { display: flex; gap: 6px; align-items: center; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--celeste); cursor: pointer; border: none; padding: 0; transition: all 0.25s; }
+  .dot.active { background: var(--azul); width: 22px; border-radius: 100px; }
+  .prog-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--azul); z-index: 200; transition: width 0.4s ease; }
+
+  /* TIPOGRAFÍA COMPARTIDA */
+  .slide-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--azul); margin-bottom: 1.25rem;
+  }
+  .slide-label::before { content: ''; width: 28px; height: 2px; background: var(--azul); border-radius: 2px; display: block; }
+  .slide-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.9rem, 4vw, 2.9rem);
+    color: var(--marino); line-height: 1.15; margin-bottom: 1.5rem;
+  }
+  .slide-title em { color: var(--azul); font-style: italic; }
+  .body-text {
+    font-size: 1.05rem; line-height: 1.85; color: var(--texto);
+    margin-bottom: 1.25rem;
+  }
+  .body-text strong { color: var(--marino); font-weight: 600; }
+
+  /* ===== SLIDE 0: PORTADA ===== */
+  .s0 { background: var(--azul-suave); }
+  .portada-tag {
+    display: inline-block; background: var(--celeste); color: var(--azul-medio);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 100px; border: 1px solid rgba(41,171,226,0.3); margin-bottom: 2rem;
+  }
+  .portada-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+    color: var(--marino); line-height: 1.05; margin-bottom: 1.5rem;
+  }
+  .portada-title em { color: var(--azul); font-style: italic; }
+  .portada-sub { font-size: 1.05rem; color: var(--texto); max-width: 540px; line-height: 1.75; margin-bottom: 2.5rem; }
+  .portada-toc { display: flex; flex-direction: column; gap: 10px; }
+  .toc-item {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--blanco); border: 1.5px solid var(--celeste);
+    border-radius: 12px; padding: 0.75rem 1.1rem;
+    cursor: pointer; transition: all 0.2s; text-align: left;
+  }
+  .toc-item:hover { border-color: var(--azul); background: var(--celeste); }
+  .toc-num {
+    font-size: 0.68rem; font-weight: 700; color: var(--azul-medio);
+    background: var(--celeste); min-width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s;
+  }
+  .toc-item:hover .toc-num { background: var(--azul); color: #fff; }
+  .toc-text { font-size: 0.88rem; font-weight: 500; color: var(--marino); }
+
+  /* ===== SLIDE 1: ORÍGENES ===== */
+  .s1 { background: var(--blanco); }
+  .timeline {
+    display: flex; flex-direction: column; gap: 0;
+    margin-top: 0.5rem; position: relative;
+  }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 18px; top: 8px; bottom: 8px; width: 2px;
+    background: var(--celeste); border-radius: 2px;
+  }
+  .tl-item { display: flex; gap: 1.25rem; padding-bottom: 1.5rem; position: relative; }
+  .tl-dot {
+    flex-shrink: 0; width: 38px; height: 38px;
+    background: var(--azul-suave); border: 2px solid var(--celeste);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; z-index: 1; transition: all 0.25s;
+  }
+  .tl-item:hover .tl-dot { background: var(--azul); border-color: var(--azul); }
+  .tl-content { padding-top: 6px; }
+  .tl-era {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--azul); margin-bottom: 0.3rem;
+  }
+  .tl-title { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--marino); margin-bottom: 0.35rem; }
+  .tl-desc { font-size: 0.9rem; line-height: 1.7; color: var(--texto); }
+
+  /* ===== SLIDE 2: CONDICIONES HISTÓRICAS ===== */
+  .s2 { background: var(--azul-suave); }
+  .context-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 0.5rem; }
+  @media(max-width:560px){ .context-grid { grid-template-columns: 1fr; } }
+  .ctx-card {
+    background: var(--blanco); border: 1.5px solid var(--celeste);
+    border-radius: 16px; padding: 1.25rem; transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .ctx-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--azul); transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .ctx-card:hover { border-color: var(--azul); transform: translateY(-2px); }
+  .ctx-card:hover::before { transform: scaleX(1); }
+  .ctx-icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
+  .ctx-period { font-size: 0.7rem; font-weight: 700; color: var(--azul); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem; }
+  .ctx-title { font-family: 'DM Serif Display', serif; font-size: 1rem; color: var(--marino); margin-bottom: 0.4rem; }
+  .ctx-desc { font-size: 0.85rem; line-height: 1.65; color: var(--texto); }
+
+  /* ===== SLIDE 3: ALGORITMOS Y SOCIEDAD ===== */
+  .s3 { background: var(--blanco); }
+  .pullquote {
+    border-left: 4px solid var(--azul); padding: 1rem 1.5rem;
+    background: var(--azul-suave); border-radius: 0 14px 14px 0;
+    margin: 1.25rem 0;
+  }
+  .pullquote p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem; color: var(--marino); line-height: 1.5;
+    font-style: italic;
+  }
+  .alert-box {
+    background: var(--azul-suave); border: 1.5px solid var(--celeste);
+    border-radius: 14px; padding: 1rem 1.25rem;
+    display: flex; gap: 12px; align-items: flex-start; margin-top: 1.25rem;
+  }
+  .alert-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+  .alert-text { font-size: 0.92rem; line-height: 1.7; color: var(--texto); }
+  .alert-text strong { color: var(--marino); }
+
+  /* ===== SLIDE 4: FORMACIÓN DOCENTE ===== */
+  .s4 { background: var(--azul-suave); }
+  .key-ideas { display: flex; flex-direction: column; gap: 12px; margin-top: 0.5rem; }
+  .key-item {
+    background: var(--blanco); border: 1.5px solid var(--celeste);
+    border-radius: 14px; padding: 1.1rem 1.25rem;
+    display: flex; align-items: flex-start; gap: 14px; transition: all 0.2s;
+  }
+  .key-item:hover { border-color: var(--azul); }
+  .key-bullet {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: var(--azul-suave); border: 1.5px solid var(--celeste);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .key-item:hover .key-bullet { background: var(--azul); border-color: var(--azul); }
+  .key-body {}
+  .key-title { font-weight: 600; color: var(--marino); font-size: 0.95rem; margin-bottom: 0.25rem; }
+  .key-desc { font-size: 0.88rem; line-height: 1.65; color: var(--texto); }
+
+  /* ===== SLIDE 5: CIERRE ===== */
+  .s5 { background: var(--blanco); }
+  .s5 .slide-inner { align-items: center; text-align: center; }
+  .cierre-deco { width: 56px; height: 4px; background: var(--azul); border-radius: 2px; margin: 0 auto 2.5rem; }
+  .cierre-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+    color: var(--marino); max-width: 680px; line-height: 1.35; margin-bottom: 1.5rem;
+  }
+  .cierre-quote em { color: var(--azul); font-style: italic; }
+  .cierre-sub { font-size: 1rem; color: var(--texto); max-width: 480px; line-height: 1.75; margin-bottom: 2.5rem; }
+  .cierre-restart {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--azul-suave); border: 1.5px solid var(--celeste);
+    color: var(--marino); font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; font-weight: 600; padding: 10px 24px;
+    border-radius: 100px; cursor: pointer; transition: all 0.2s;
+  }
+  .cierre-restart:hover { background: var(--azul); border-color: var(--azul); color: #fff; }
+
+  @media(max-width:640px){
+    .slide-inner { padding: 2rem 1.5rem 5rem; }
+    .nav-bar { padding: 0.75rem 1rem; }
+    .nav-btn { min-width: 80px; padding: 8px 14px; font-size: 0.8rem; }
+    .slide-title-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="prog-bar" id="progBar"></div>
+
+<div class="slides-wrapper">
+<div class="slides-track" id="slidesTrack">
+
+<!-- ===== SLIDE 0: PORTADA ===== -->
+<div class="slide s0">
+  <div class="slide-inner">
+    <div class="portada-tag"> Módulo de Lectura</div>
+    <h1 class="portada-title">Pensar la <em>inteligencia artificial</em> desde una perspectiva histórica</h1>
+    <p class="portada-sub">Las herramientas de IA actuales son el resultado de un largo recorrido histórico atravesado por desarrollos científicos, debates filosóficos y transformaciones sociales. Este módulo propone una lectura crítica de ese proceso.</p>
+    <div class="portada-toc">
+      <button class="toc-item" onclick="goTo(1)"><span class="toc-num">1</span><span class="toc-text">Los orígenes: de los autómatas a la computación</span></button>
+      <button class="toc-item" onclick="goTo(2)"><span class="toc-num">2</span><span class="toc-text">Condiciones históricas del desarrollo tecnológico</span></button>
+      <button class="toc-item" onclick="goTo(3)"><span class="toc-num">3</span><span class="toc-text">Algoritmos, intereses y consecuencias sociales</span></button>
+      <button class="toc-item" onclick="goTo(4)"><span class="toc-num">4</span><span class="toc-text">Una mirada para la formación docente</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 1: ORÍGENES ===== -->
+<div class="slide s1">
+  <div class="slide-inner">
+    <div class="slide-label">Capítulo 1</div>
+    <h2 class="slide-title">De los autómatas a la <em>computación moderna</em></h2>
+    <p class="body-text">Cuando se habla de inteligencia artificial suele ponerse el foco únicamente en las tecnologías actuales: chatbots, generadores de imágenes, asistentes virtuales. Sin embargo, estas herramientas son el resultado de un largo recorrido histórico.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot">🏛️</div>
+        <div class="tl-content">
+          <div class="tl-era">Antigüedad y mitología</div>
+          <div class="tl-title">Máquinas que imitan la vida</div>
+          <div class="tl-desc">Desde tiempos antiguos, las personas imaginaron artefactos capaces de imitar comportamientos humanos. Distintos relatos mitológicos incluían máquinas o figuras mecánicas con apariencia de vida.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">⚙️</div>
+        <div class="tl-content">
+          <div class="tl-era">Siglos XVII – XVIII</div>
+          <div class="tl-title">Calculadoras mecánicas y autómatas</div>
+          <div class="tl-desc">En Europa comenzaron a desarrollarse calculadoras mecánicas y autómatas que despertaban fascinación porque parecían ejecutar acciones de manera autónoma.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">💻</div>
+        <div class="tl-content">
+          <div class="tl-era">Siglo XX</div>
+          <div class="tl-title">Nacimiento formal de la IA como campo científico</div>
+          <div class="tl-desc">El surgimiento formal de la inteligencia artificial como disciplina ocurrió en un contexto marcado por el desarrollo de la informática moderna, las matemáticas y los avances tecnológicos impulsados por las guerras y las transformaciones industriales.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 2: CONDICIONES HISTÓRICAS ===== -->
+<div class="slide s2">
+  <div class="slide-inner">
+    <div class="slide-label">Capítulo 2</div>
+    <h2 class="slide-title">Las tecnologías no son <em>inevitables</em>: condiciones históricas</h2>
+    <p class="body-text">Comprender históricamente la inteligencia artificial permite reconocer que cada avance depende de condiciones económicas, políticas y culturales específicas. Ninguna tecnología surge de manera aislada.</p>
+    <div class="context-grid">
+      <div class="ctx-card">
+        <div class="ctx-icon">⚔️</div>
+        <div class="ctx-period">Segunda Guerra Mundial</div>
+        <div class="ctx-title">Computadoras y automatización</div>
+        <div class="ctx-desc">El conflicto bélico impulsó enormes investigaciones sobre automatización y procesamiento de información, sentando bases para el desarrollo de las primeras computadoras.</div>
+      </div>
+      <div class="ctx-card">
+        <div class="ctx-icon">🚀</div>
+        <div class="ctx-period">Guerra Fría</div>
+        <div class="ctx-title">Inversión estatal en ciencia</div>
+        <div class="ctx-desc">La tensión geopolítica favoreció fuertes inversiones estatales en ciencia y tecnología, acelerando avances que de otro modo habrían tardado décadas.</div>
+      </div>
+      <div class="ctx-card">
+        <div class="ctx-icon">🌐</div>
+        <div class="ctx-period">Fines del siglo XX</div>
+        <div class="ctx-title">Expansión de internet</div>
+        <div class="ctx-desc">La masificación de internet y el crecimiento de las redes digitales permitieron recopilar enormes cantidades de datos que hoy alimentan los sistemas de inteligencia artificial.</div>
+      </div>
+      <div class="ctx-card">
+        <div class="ctx-icon">📊</div>
+        <div class="ctx-period">Actualidad</div>
+        <div class="ctx-title">La era de los datos</div>
+        <div class="ctx-desc">Los modelos actuales de IA se nutren de millones de datos generados por usuarios en plataformas digitales. La escala de información disponible es cualitativamente nueva en la historia.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 3: ALGORITMOS Y SOCIEDAD ===== -->
+<div class="slide s3">
+  <div class="slide-inner">
+    <div class="slide-label">Capítulo 3</div>
+    <h2 class="slide-title">Algoritmos, intereses y <em>consecuencias sociales</em></h2>
+    <p class="body-text">La perspectiva histórica ayuda a comprender que las tecnologías están atravesadas por intereses humanos. Las decisiones sobre qué investigar, qué aplicaciones desarrollar o qué algoritmos implementar <strong>nunca son neutrales</strong>.</p>
+    <div class="pullquote">
+      <p>Detrás de cada plataforma digital existen criterios económicos, políticos y culturales que condicionan el funcionamiento de los sistemas tecnológicos.</p>
+    </div>
+    <p class="body-text">Esto puede observarse en las redes sociales. Los algoritmos seleccionan qué contenidos aparecen con mayor visibilidad y muchas veces favorecen publicaciones que generan reacciones intensas o emocionales. Los mensajes agresivos, polémicos o violentos suelen producir más interacción y, por lo tanto, circulan con mayor rapidez.</p>
+    <div class="alert-box">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-text"><strong>Consecuencia concreta:</strong> Este mecanismo contribuye a la viralización de discursos de odio, noticias falsas y situaciones de violencia digital. Comprender cómo funcionan los algoritmos es parte de la alfabetización crítica.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 4: FORMACIÓN DOCENTE ===== -->
+<div class="slide s4">
+  <div class="slide-inner">
+    <div class="slide-label">Capítulo 4</div>
+    <h2 class="slide-title">Una mirada para la <em>formación docente</em></h2>
+    <p class="body-text">Estudiar la historia de la inteligencia artificial no implica únicamente conocer avances técnicos. También supone reflexionar críticamente sobre las consecuencias sociales y culturales de estas tecnologías.</p>
+    <div class="key-ideas">
+      <div class="key-item">
+        <div class="key-bullet">👩‍🏫</div>
+        <div class="key-body">
+          <div class="key-title">Generaciones atravesadas por algoritmos</div>
+          <div class="key-desc">Las y los futuros docentes trabajarán con estudiantes profundamente marcados por plataformas digitales e inteligencias artificiales. Conocer estas tecnologías es condición para acompañarlos críticamente.</div>
+        </div>
+      </div>
+      <div class="key-item">
+        <div class="key-bullet">🔍</div>
+        <div class="key-body">
+          <div class="key-title">Comprender cómo funcionan estas tecnologías</div>
+          <div class="key-desc">No se trata de dominar aspectos técnicos avanzados, sino de entender los mecanismos básicos: qué datos recopilan, cómo deciden qué mostrar y qué intereses sostienen esas decisiones.</div>
+        </div>
+      </div>
+      <div class="key-item">
+        <div class="key-bullet">🏫</div>
+        <div class="key-body">
+          <div class="key-title">Prácticas pedagógicas críticas y responsables</div>
+          <div class="key-desc">Comprender el impacto de la IA constituye una herramienta fundamental para construir propuestas de enseñanza que promuevan el pensamiento crítico y la participación responsable en entornos digitales.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 5: CIERRE ===== -->
+<div class="slide s5">
+  <div class="slide-inner">
+    <div class="cierre-deco"></div>
+    <p class="cierre-quote">Comprender cómo funcionan estas tecnologías y qué impactos producen constituye una herramienta fundamental para construir prácticas pedagógicas <em>críticas y responsables</em>.</p>
+    <p class="cierre-sub">La historia de la inteligencia artificial es también la historia de las decisiones humanas: qué investigar, a quién beneficiar y qué mundo construir con la tecnología.</p>
+    <button class="cierre-restart" onclick="goTo(0)">↩ Volver al inicio</button>
+  </div>
+</div>
+
+</div>
+</div>
+
+<nav class="nav-bar">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" disabled><span>←</span> Anterior</button>
+  <div class="nav-center">
+    <div class="slide-title-nav" id="navTitle">Portada</div>
+    <div class="dots" id="dotsContainer"></div>
+  </div>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()">Siguiente <span>→</span></button>
+</nav>
+
+<script>
+const TITLES = ['Portada', 'Los orígenes', 'Condiciones históricas', 'Algoritmos y sociedad', 'Formación docente', 'Cierre'];
+const track = document.getElementById('slidesTrack');
+const btnPrev = document.getElementById('btnPrev');
+const btnNext = document.getElementById('btnNext');
+const navTitle = document.getElementById('navTitle');
+const dotsContainer = document.getElementById('dotsContainer');
+const progBar = document.getElementById('progBar');
+let current = 0;
+const total = TITLES.length;
+
+TITLES.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.onclick = () => goTo(i);
+  dotsContainer.appendChild(d);
+});
+
+function updateUI() {
+  track.style.transform = `translateX(-${current * 100}%)`;
+  btnPrev.disabled = current === 0;
+  btnNext.disabled = current === total - 1;
+  navTitle.textContent = TITLES[current];
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  progBar.style.width = ((current / (total - 1)) * 100) + '%';
+  document.querySelectorAll('.slide')[current].scrollTop = 0;
+}
+function goTo(n) { current = Math.max(0, Math.min(total - 1, n)); updateUI(); }
+function nextSlide() { goTo(current + 1); }
+function prevSlide() { goTo(current - 1); }
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSlide();
+});
+updateUI();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
